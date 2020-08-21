@@ -27,7 +27,7 @@ engines</a> built from scenario
 descriptions; or control system state machines described by a formal grammar.</p>
 <p>This page and the links from it provide documentation for the GLRParser compiler-compiler library 
 and toolkit. Alternatively, for details on how to use the toolkit to develop 
-finite state machines, go to <a href="FSMIntro.html">these pages</a>. </p>
+finite state machines, go to <a href="GLRParser-Finite-State-Machines">these pages</a>. </p>
 <p>The toolkit can also be used to create generalised LR parsers (<a href="http://en.wikipedia.org/wiki/GLR_parser">GLR 
 parsers</a>). A GLR parser is one that doesn't fail to produce a parser when a 
 shift-reduce or reduce-reduce conflict is encountered. Instead the parser splits 
