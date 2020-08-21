@@ -82,7 +82,7 @@ follows:</p>
 	section of the grammar;</li>
 	<li>The detail on how to write <a href="Individual-Rules">individual rules</a> 
 	or productions;</li>
-	<li>Adding <a href="GuardedTokens.html">guards</a> to tokens in grammar 
+	<li>Adding <a href="Guarded-Tokens">guards</a> to tokens in grammar 
 	rules;</li>
 	<li>An extended article on how <a href="ParsingGuards.html">guards on 
 	non-terminal tokens</a> are handled;</li>
