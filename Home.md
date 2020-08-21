@@ -70,7 +70,7 @@ startup cost in compiling the grammar description into executable code.</p>
 generator&nbsp; spans a number of pages. These are best viewed in order as 
 follows:</p>
 <ul>
-	<li>An <a href="GrammarSyntax.html">overview</a> of the syntax and structure 
+	<li>An <a href="GLRParser-Grammar-Syntax">overview</a> of the syntax and structure 
 	of the grammar description;</li>
 	<li>Details of the <a href="GrammarOptions.html">options</a> that can be 
 	given at the top of the grammar description;</li>
