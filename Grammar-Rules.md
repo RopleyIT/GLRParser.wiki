@@ -1,4 +1,4 @@
-<h1>Grammar rules</h1>
+<h1>Grammar rules section</h1>
 <p>The <code>grammar</code> section of a grammar description consists of a list of grammar 
 rules. Each grammar rule defines what sequence of input symbols would have to be 
 recognised before a particular rule construct has been recognised. For example, 
