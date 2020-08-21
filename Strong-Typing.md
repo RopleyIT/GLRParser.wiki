@@ -45,7 +45,7 @@ the same syntax as C# uses for establishing a generic type. The data type for th
 stored in the <code>Value</code> property of the IToken appears after the name of the
 terminal token, in less-than and greater-than braces. An example appears below:
 </p>
-<div class="divSrcCodeBlock"><pre><code>tokens
+<pre><code>tokens
 {
 	INTEGER<strong>&lt;int&gt;</strong> = 1,        // User-specified token type value of 1, &amp; type for the token data
 	PLUS,                    // Will be allocated a type value beyond 16384
@@ -55,7 +55,7 @@ terminal token, in less-than and greater-than braces. An example appears below:
 	IDENTIFIER<strong>&lt;string&gt;</strong>,      // User-specified data type, but token type beyond 16384
 	LPAREN,
 	RPAREN
-}</code></pre></div>
+}</code></pre>
 <h2>Strongly typed non-terminals</h2>
 <p>
 To stipulate the data type for the <code>Value</code> property of a non-terminal <code>IToken</code>,
@@ -65,21 +65,21 @@ parameter in any action code will automatically have the correct type when the n
 a rule that is being reduced. It also ensures that the type of any expression that assigns to <code>$$</code>
 in action code is checked against the type of the non-terminal at the left of that rule. An example follows:
 </p>
-<div class="divSrcCodeBlock"><pre><code>    adjectives <strong>&lt;List&lt;string&gt;&gt;</strong> :
+<pre><code>    adjectives &lt;List&lt;string&gt;&gt; :
         adjectives ADJECTIVE
         {
             // Assume that the terminal token ADJECTIVE was also strongly
             // typed as a string in the tokens section of the grammar
             
-            <strong>$0.Add($1);</strong> // Append a string onto a List&lt;string&gt;
-            <strong>$$ = $0;</strong>    // Ensure the list of strings is passed to the
+            $0.Add($1); // Append a string onto a List&lt;string&gt;
+            $$ = $0;    // Ensure the list of strings is passed to the
                         // left hand side non-terminal on rule reduction
         }
     |
         {
             $$ = new List&lt;string&gt;();
         }
-    ;</code></pre></div>
+    ;</code></pre>
 <h2>Strong typing and multiplicity</h2>
 <p>
 The multiplicity symbols placed after a token cause the strong typing to be changed to support
