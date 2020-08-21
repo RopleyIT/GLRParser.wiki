@@ -96,17 +96,18 @@ follows:</p>
 	grammars;</li>
 	<li>How to <a href="Writing-Inline-Parser-Classes">write the parser class</a> 
 	for an in-line parser;</li>
-	<li>How to <a href="InstantiatingInlineParsers.html">instantiate in-line 
+	<li>How to <a href="Instantiating-Inline-Parsers">instantiate in-line 
 	parsers</a>;</li>
-	<li>Writing an <a href="WritingTokenisers.html">input tokeniser</a>;</li>
-	<li>How to <a href="WritingOfflineParserClasses.html">write the parser class</a> 
+	<li>Writing an <a href="Writing-Tokenisers">input tokeniser</a>;</li>
+	<li>How to <a href="Writing-Offline-Parser-Classes">write the parser class</a> 
 	for an offline parser;</li>
-	<li>How to <a href="InstantiatingOfflineParsers.html">instantiate and use</a> 
+	<li>How to <a href="Instantiating-Offline-Parsers">instantiate and use</a> 
 	an offline parser;</li>
-	<li>The <a href="parselr.html">GLRParser</a> command-line tool used to create 
+	<li>The <a href="Parselr">GLRParser</a> command-line tool used to create 
 	source code for offline parsers.</li>
-	<li>You may <a href="Disclaimer.html">download</a> the toolkit, this 
-	documentation, and the source code for the examples.</li>
+	<li>You may <a href="Disclaimer">download</a> the toolkit, this 
+	documentation, and the source code for the examples, subject to the licence
+        and disclaimer provisions made here.</li>
 </ul>
 </section>
 <footer>
