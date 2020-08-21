@@ -80,7 +80,7 @@ follows:</p>
 	grammar description;</li>
 	<li>The structure of the <a href="GrammarSection.html">grammar rules</a> 
 	section of the grammar;</li>
-	<li>The detail on how to write <a href="GrammarRules.html">individual rules</a> 
+	<li>The detail on how to write <a href="Grammar-Rules">individual rules</a> 
 	or productions;</li>
 	<li>Adding <a href="GuardedTokens.html">guards</a> to tokens in grammar 
 	rules;</li>
