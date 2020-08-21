@@ -47,12 +47,12 @@ terminal token, in less-than and greater-than braces. An example appears below:
 </p>
 <pre><code>tokens
 {
-	INTEGER<strong>&lt;int&gt;</strong> = 1,        // User-specified token type value of 1, &amp; type for the token data
+	INTEGER&lt;int&gt; = 1,        // User-specified token type value of 1, &amp; type for the token data
 	PLUS,                    // Will be allocated a type value beyond 16384
 	MINUS,                   // Absence of data type makes token data type default to 'object'
 	TIMES,
 	DIVIDE,
-	IDENTIFIER<strong>&lt;string&gt;</strong>,      // User-specified data type, but token type beyond 16384
+	IDENTIFIER&lt;string&gt;,      // User-specified data type, but token type beyond 16384
 	LPAREN,
 	RPAREN
 }</code></pre>
@@ -65,13 +65,13 @@ parameter in any action code will automatically have the correct type when the n
 a rule that is being reduced. It also ensures that the type of any expression that assigns to <code>$$</code>
 in action code is checked against the type of the non-terminal at the left of that rule. An example follows:
 </p>
-<pre><code>    adjectives &lt;List&lt;string&gt;&gt; :
+<pre><code>    adjectives <strong>&lt;List&lt;string&gt;&gt;</strong> :
         adjectives ADJECTIVE
         {
             // Assume that the terminal token ADJECTIVE was also strongly
             // typed as a string in the tokens section of the grammar
-            
-            $0.Add($1); // Append a string onto a List&lt;string&gt;
+&nbsp;
+            <strong>$0</strong>.Add($1); // Append a string onto a List&lt;string&gt;
             $$ = $0;    // Ensure the list of strings is passed to the
                         // left hand side non-terminal on rule reduction
         }
