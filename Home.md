@@ -90,7 +90,7 @@ follows:</p>
 	in parsers;</li>
 	<li>Applying <a href="Grammar-Multiplicity">multiplicity modifiers</a> 
 	in grammar rules;</li>
-	<li>Providing <a href="StrongTyping.html">strong-typing</a> for the data 
+	<li>Providing <a href="Strong-Typing">strong-typing</a> for the data 
 	values in terminal and non-terminal tokens</li>
 	<li>Optional <a href="GrammarErrors.html">error recovery</a> extensions to 
 	grammars;</li>
