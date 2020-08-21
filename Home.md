@@ -37,7 +37,7 @@ syntactically incorrect, and that causes the incorrect parse to be abandoned.
 When the entire parse is complete, it is hoped that one or more valid parses 
 survive, each of which is a valid recognition of the input token stream.</p>
 <p>To understand how to use GLRParser to create and run GLR parsers, read all the 
-documentation for LR(1) parsing, then visit the <a href="GLRIntro.html">GLR pages</a> to see how the tool is 
+documentation for LR(1) parsing, then visit the <a href="GLR-Introduction">GLR pages</a> to see how the tool is 
 extended to support this.</p>
 <p>GLRParser is a parser generator designed specifically for the C# 
 programming language, for use on the various .NET platform implementations. It 
