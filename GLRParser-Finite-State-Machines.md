@@ -24,7 +24,7 @@ the target language used for other parts of the application can be in any .NET l
 <p>This page and the links from it provide documentation for the ParseLR library 
 and toolkit when they are being used to create simple finite state machines as 
 described above. Alternatively, for details on how to use the toolkit to develop 
-LR(1) or GLR canonical parsers, start <a href="/">here</a>. </p>
+LR(1) or GLR canonical parsers, start <a href="">here</a>. </p>
 <h2>Documentation</h2>
 <p>The description of how to write a finite state machine specification for consumption by
 the parser generator spans a number of pages. These are best viewed in order as 
