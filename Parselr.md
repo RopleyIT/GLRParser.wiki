@@ -1,4 +1,4 @@
-<h1>Creating off-line parsers or state machines with parselr.exe</h1>
+<h1>Creating off-line parsers or state machines with parselr</h1>
 <p>To convert a grammar file <code>mygrammar.g</code> into its 
 equivalent parser or finite state machine source code, you should use this command line tool, either in 
 a command prompt window or as part of a script. The resulting output source file 
