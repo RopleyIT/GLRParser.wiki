@@ -30,35 +30,36 @@ LR(1) or GLR canonical parsers, start <a href="/RopleyIT/GLRParser/wiki">here</a
 the parser generator spans a number of pages. These are best viewed in order as 
 follows:</p>
 <ul>
-	<li>An <a href="FSMSyntax.html">overview</a> of the syntax and structure 
+	<li>An <a href="FSM-Syntax">overview</a> of the syntax and structure 
 	of the FSM description;</li>
-	<li>Details of the <a href="FSMOptions.html">options</a> that can be 
+	<li>Details of the <a href="FSM-Options">options</a> that can be 
 	given at the top of the FSM description;</li>
-	<li>The listing of <a href="FSMTokens.html">input event types</a> in the 
+	<li>The listing of <a href="FSM-Tokens">input event types</a> in the 
 	FSM description;</li>
-	<li>The listing of <a href="FSMGuards.html">guard functions</a> in the 
+	<li>The listing of <a href="FSM-Guards">guard functions</a> in the 
 	FSM description;</li>
-	<li>The structure of the <a href="FSMSection.html">grammar rules</a> 
+	<li>The structure of the <a href="FSM-Section">grammar rules</a> 
 	section of the state machine;</li>
-	<li>The detail on how to write <a href="FSMRules.html">individual rules</a>;</li>
-	<li>Adding <a href="FSMGuardedTokens.html">guards</a> to events in state 
+	<li>The detail on how to write <a href="FSM-Rules">individual rules</a>;</li>
+	<li>Adding <a href="FSM-Guarded-Tokens">guards</a> to events in state 
 	machine transitions;</li>
-	<li>How <a href="FSMErrors.html">errors</a> are handled in state machines;</li>
-	<li>Including <a href="FSMSourceActions.html">action source code</a> into 
+	<li>How <a href="FSM-Errors">errors</a> are handled in state machines;</li>
+	<li>Including <a href="FSM-Source-Actions">action source code</a> into 
 	rules for state machines;</li>
-	<li>How to <a href="WritingInlineFSMClasses.html">write the FSM class</a> 
+	<li>How to <a href="Writing-Inline-FSM-Classes">write the FSM class</a> 
 	for an in-line state machine;</li>
-	<li>How to <a href="InstantiatingInlineFSMs.html">instantiate in-line 
+	<li>How to <a href="Instantiating-Inline-FSMs">instantiate in-line 
 	state machines</a>;</li>
-	<li>Writing an <a href="WritingTokenisers.html">input event 
+	<li>Writing an <a href="Writing-Tokenisers">input event 
 	source (tokeniser)</a>;</li>
-	<li>How to <a href="WritingOfflineFSMClasses.html">write the FSM class</a> 
+	<li>How to <a href="Writing-Offline-FSM-Classes">write the FSM class</a> 
 	for an offline state machine;</li>
-	<li>How to <a href="InstantiatingOfflineFSMs.html">instantiate and use</a> 
+	<li>How to <a href="Instantiating-Offline-FSMs">instantiate and use</a> 
 	an offline state machine;</li>
-	<li>The <a href="parselr.html">ParseLR</a> command-line tool used to create 
+	<li>The <a href="Parselr">ParseLR</a> command-line tool used to create 
 	source code for offline state machines.</li>
-	<li>You may <a href="Disclaimer.html">download</a> the toolkit, this 
-	documentation, and the source code for the examples.</li>
+	<li>You may <a href="Disclaimer">download</a> the toolkit, this 
+	documentation, and the source code for the examples, provided you agree to the
+        disclaimers and licence conditions stipulated on this download page.</li>
 </ul>
 
