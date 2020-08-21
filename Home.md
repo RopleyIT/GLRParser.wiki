@@ -86,7 +86,7 @@ follows:</p>
 	rules;</li>
 	<li>An extended article on how <a href="Parsing-Guards">guards on 
 	non-terminal tokens</a> are handled;</li>
-	<li>Extending the grammar rules to support <a href="InlineActions.html">in-line actions</a> 
+	<li>Extending the grammar rules to support <a href="Inline-Actions">in-line actions</a> 
 	in parsers;</li>
 	<li>Applying <a href="GrammarMultiplicity.html">multiplicity modifiers</a> 
 	in grammar rules;</li>
