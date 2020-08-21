@@ -78,9 +78,9 @@ follows:</p>
 	grammar description;</li>
 	<li>The listing of <a href="Grammar-Guards">guard functions</a> in the 
 	grammar description;</li>
-	<li>The structure of the <a href="GrammarSection.html">grammar rules</a> 
+	<li>The structure of the <a href="Grammar Rules">grammar rules</a> 
 	section of the grammar;</li>
-	<li>The detail on how to write <a href="Grammar-Rules">individual rules</a> 
+	<li>The detail on how to write <a href="Individual-Rules">individual rules</a> 
 	or productions;</li>
 	<li>Adding <a href="GuardedTokens.html">guards</a> to tokens in grammar 
 	rules;</li>
