@@ -94,7 +94,7 @@ follows:</p>
 	values in terminal and non-terminal tokens</li>
 	<li>Optional <a href="Grammar-Errors">error recovery</a> extensions to 
 	grammars;</li>
-	<li>How to <a href="WritingInlineParserClasses.html">write the parser class</a> 
+	<li>How to <a href="Writing-Inline-Parser-Classes">write the parser class</a> 
 	for an in-line parser;</li>
 	<li>How to <a href="InstantiatingInlineParsers.html">instantiate in-line 
 	parsers</a>;</li>
