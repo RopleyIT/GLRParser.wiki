@@ -74,7 +74,7 @@ follows:</p>
 	of the grammar description;</li>
 	<li>Details of the <a href="Grammar-Options">options</a> that can be 
 	given at the top of the grammar description;</li>
-	<li>The listing of <a href="GrammarTokens.html">input tokens</a> in the 
+	<li>The listing of <a href="Grammar-Tokens">input tokens</a> in the 
 	grammar description;</li>
 	<li>The listing of <a href="GrammarGuards.html">guard functions</a> in the 
 	grammar description;</li>
