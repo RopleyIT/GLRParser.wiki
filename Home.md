@@ -92,7 +92,7 @@ follows:</p>
 	in grammar rules;</li>
 	<li>Providing <a href="Strong-Typing">strong-typing</a> for the data 
 	values in terminal and non-terminal tokens</li>
-	<li>Optional <a href="GrammarErrors.html">error recovery</a> extensions to 
+	<li>Optional <a href="Grammar-Errors">error recovery</a> extensions to 
 	grammars;</li>
 	<li>How to <a href="WritingInlineParserClasses.html">write the parser class</a> 
 	for an in-line parser;</li>
