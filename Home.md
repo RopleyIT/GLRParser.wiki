@@ -88,7 +88,7 @@ follows:</p>
 	non-terminal tokens</a> are handled;</li>
 	<li>Extending the grammar rules to support <a href="Inline-Actions">in-line actions</a> 
 	in parsers;</li>
-	<li>Applying <a href="GrammarMultiplicity.html">multiplicity modifiers</a> 
+	<li>Applying <a href="Grammar-Multiplicity">multiplicity modifiers</a> 
 	in grammar rules;</li>
 	<li>Providing <a href="StrongTyping.html">strong-typing</a> for the data 
 	values in terminal and non-terminal tokens</li>
