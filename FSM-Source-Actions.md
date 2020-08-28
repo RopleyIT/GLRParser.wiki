@@ -18,11 +18,11 @@ action section elsewhere in this documentation.</p>
 
     TimedGreen: 
         TIMERTICK[ButtonWasPressed] Yellow
-        <strong>{</strong>
-            <strong>SetLightYellow();</strong>
-            <strong>SetYellowTimer();</strong>
-            <strong>EarlyButtonPressCount++;</strong>
-        <strong>}</strong>
+        {
+            SetLightYellow();
+            SetYellowTimer();
+            EarlyButtonPressCount++;
+        }
     |   BUTTONPRESS TimedGreen
             = RecordButtonPressed
     |   TIMERTICK[!ButtonWasPressed] Green
