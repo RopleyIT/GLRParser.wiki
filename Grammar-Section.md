@@ -69,7 +69,7 @@ grammar(para)
     |   pastSentence 
         { BumpPastTense(); }
     ;
-*nbsp;
+&nbsp;
     presentSentence:
         nounPhrase[!PluralNoun] verb[!Past & SingularVerb] nounPhrase PERIOD
         { BumpSingular(); }
