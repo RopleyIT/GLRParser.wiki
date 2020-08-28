@@ -29,19 +29,18 @@ example was described in the
 <a href="GLRMerging.html">introduction to GLR 
 merging</a>. Details of this full working example will be found
 <a href="CalcExample.html">here</a>.</p>
-<pre><code>    expression:
+<pre><code>
+    expression:
         leafExpression
         {	$$ = $0;	}
     |   expression POWER expression
         {	$$ = Math.Pow((double)$0, (double)$2);	}
     |   expression TIMES expression
         {   $$ = (double)$0 * (double)$2;  }
-
     |   expression DIVIDE expression
         {	$$ = (double)$0 / (double)$2;  }
     |   expression PLUS expression
         {   $$ = (double)$0 + (double)$2;  }
-
     |   expression MINUS expression
         {   $$ = (double)$0 - (double)$2;  }
 
