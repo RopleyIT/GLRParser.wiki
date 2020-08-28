@@ -57,8 +57,8 @@ merging</a>. Details of this full working example will be found
 
             if(IsExprOpExpr($0))
             {
-                NonTerminalToken right = <strong>$0</strong>.Children[2] as NonTerminalToken;
-                NonTerminalToken left = <strong>$0</strong>.Children[0] as NonTerminalToken;
+                NonTerminalToken right = $0.Children[2] as NonTerminalToken;
+                NonTerminalToken left = $0.Children[0] as NonTerminalToken;
 
                 if(IsExprOpExpr(right))
                 {
@@ -77,7 +77,7 @@ merging</a>. Details of this full working example will be found
                     //  |
                     // Expr TIMES Expr
 
-                    if(HigherPrecedence(<strong>$0</strong>.Children[1], right.Children[1]))
+                    if(HigherPrecedence($0.Children[1], right.Children[1]))
                         $$ = $1;
                     else
                         $$ = $0;
@@ -99,14 +99,15 @@ merging</a>. Details of this full working example will be found
                     //            |
                     //           Expr TIMES Expr
 
-                    if(HigherPrecedence(<strong>$0</strong>.Children[1], left.Children[1]))
+                    if(HigherPrecedence($0.Children[1], left.Children[1]))
                         $$ = $1;
                     else
                         $$ = $0;
                 }
             }
         }
-    ;</code></pre>
+    ;
+</code></pre>
 <p>Note that there is one <code>merge</code> rule for the <code>expression</code> token.
 The merge function above chooses which parse will survive for a token sequence
 <code>expr1 OP1 expr2 OP2 expr3</code> based on whether <code>OP1</code> or
