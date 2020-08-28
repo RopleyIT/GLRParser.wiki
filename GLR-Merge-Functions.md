@@ -43,7 +43,6 @@ merging</a>. Details of this full working example will be found
         {   $$ = (double)$0 + (double)$2;  }
     |   expression MINUS expression
         {   $$ = (double)$0 - (double)$2;  }
-
     merge
         {
             // Merge only needs to deal with situations
