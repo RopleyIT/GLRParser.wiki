@@ -27,7 +27,6 @@ namespace MyApplication
             ... perform some action compatible with
                 recognition of a complete rule  ...
         }
-        
         ... other action methods ...
     }
 }
