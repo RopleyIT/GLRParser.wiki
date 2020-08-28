@@ -74,7 +74,7 @@ merging</a>. Details of this full working example will be found
                     // Expr PLUS Expr
                     //  |
                     // Expr TIMES Expr
-
+&nbsp;
                     if(HigherPrecedence($0.Children[1], right.Children[1]))
                         $$ = $1;
                     else
@@ -96,7 +96,7 @@ merging</a>. Details of this full working example will be found
                     // Expr PLUS Expr
                     //            |
                     //           Expr TIMES Expr
-
+&nbsp;
                     if(HigherPrecedence($0.Children[1], left.Children[1]))
                         $$ = $1;
                     else
