@@ -12,7 +12,7 @@ comma-separated list of function names, we follow the grammar rule immediately
 with C# code enclosed in curly braces.</p>
 <p>The code below is equivalent to the action handlers described in the inline 
 action section elsewhere in this documentation.</p>
-<div class="divSrcCodeBlock"><pre><code>    // Once the lights have gone green, there is a
+<pre><code>    // Once the lights have gone green, there is a
     // minimum interval they must remain green before
     // the controller will respond to the next button press.
 
@@ -27,7 +27,7 @@ action section elsewhere in this documentation.</p>
             = RecordButtonPressed
     |   TIMERTICK[!ButtonWasPressed] Green
     ;  </code></pre>
-</div>
+
 <p>
 Notice that it is still permitted to use the inline action handler syntax even for
 off-line state machines. You cannot however use the form described in this page when
