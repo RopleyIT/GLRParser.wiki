@@ -140,7 +140,7 @@ Given that the stacks are implemented as a trellis, the data structure before
 and after the reductions to expression non-terminals will look 
 something like the following:</p>
 <p>
-<img alt="Picture of GLR stacks for expression 5 + 3 * 2" height="589" src="stacks.png" width="932" /></p>
+<img alt="Picture of GLR stacks for expression 5 + 3 * 2" height="589" src="https://user-images.githubusercontent.com/14176710/91565632-70ea4e00-e93a-11ea-95cf-c8a96e979d2f.png" width="932" /></p>
 <p>After reduction, we now have two identical stacks, each with the same common list of tokens lower down the stack, and each 
 with an expression non-terminal token on the top. The only difference lies in how those two stack-top expressions were constructed.
 That information is held in the Value property of each of those two stack top expressions. Any input tokens that are consumed
