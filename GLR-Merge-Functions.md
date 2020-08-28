@@ -52,12 +52,12 @@ merging</a>. Details of this full working example will be found
             // the job of the GLR merge is to choose
             // the interpretation that gives correct
             // operator precedence.
-
+&nbsp;
             if(IsExprOpExpr($0))
             {
                 NonTerminalToken right = $0.Children[2] as NonTerminalToken;
                 NonTerminalToken left = $0.Children[0] as NonTerminalToken;
-
+&nbsp;
                 if(IsExprOpExpr(right))
                 {
                     // Example where swap must take place:
