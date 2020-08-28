@@ -139,7 +139,7 @@ parses at the point that the whole thing reduces to a single expression non-term
 Given that the stacks are implemented as a trellis, the data structure before 
 and after the reductions to expression non-terminals will look 
 something like the following:</p>
-<p class="auto-style1">
+<p>
 <img alt="Picture of GLR stacks for expression 5 + 3 * 2" height="589" src="stacks.png" width="932" /></p>
 <p>After reduction, we now have two identical stacks, each with the same common list of tokens lower down the stack, and each 
 with an expression non-terminal token on the top. The only difference lies in how those two stack-top expressions were constructed.
