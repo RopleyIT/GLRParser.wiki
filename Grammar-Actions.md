@@ -17,18 +17,17 @@ namespace MyApplication
     public partial class MyParser
     {
         ... other things ...
-        
+&nbsp;        
         public void InsertBolt(object[] argValues)
         {
             ... perform some action compatible with
                 recognition of a complete rule  ...
         }
-        
+&nbsp;        
         ... other action methods ...
     }
 }
 </code></pre>
-
 <p>
 Note that the parameters to the action function are values specifically selected 
 from the tokens within a grammar rule's right hand side, that is about to be 
