@@ -26,8 +26,8 @@ action section elsewhere in this documentation.</p>
     |   BUTTONPRESS TimedGreen
             = RecordButtonPressed
     |   TIMERTICK[!ButtonWasPressed] Green
-    ;  </code></pre>
-
+    ;  
+</code></pre>
 <p>
 Notice that it is still permitted to use the inline action handler syntax even for
 off-line state machines. You cannot however use the form described in this page when
