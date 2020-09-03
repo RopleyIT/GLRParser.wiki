@@ -18,8 +18,8 @@ Error</code> property, and the <code>Calculate</code> method returns the simple
 string <code>"Error"</code>.</p>
 <p>The sample code for the application is divided into three projects. <code>
 CalculatorDemo</code> contains the actual parser-driven calculator 
-implementation as described above. <code>CalculatorDemoApp</code> is the Windows 
-Forms application that provides a GUI onto the calculator. The third project, is 
+implementation as described above. <code>CalculatorDemoApp</code> is the Blazor-hosted
+application that provides a GUI onto the calculator. The third project, is 
 an example of a unit-testing project that exercises the <code>CalculatorDemo</code> 
 class library. This unit-testing project is designed to use the Microsoft test 
 libraries, as found in Visual Studio.</p>
@@ -39,17 +39,16 @@ GLRCalculator.cs</code>. The merge function's role is to deal with operator
 precedence in this example. Multiple candidate parse trees are built for 
 arithmetic expressions, but the merge function ensures it selects the tree that 
 uses the correct operator precedence.</p>
-<p>To toggle between LR(1) and GLR parsing, there are two options for selecting 
-the appropriate kind of parser beneath the <code>Options</code> menu. On<code></code>ce 
+<p>To toggle between LR(1) and GLR parsing, there are two radio button options
+for selecting the appropriate kind of parser. Once 
 an expression has been entered and calculated (the '=' key has been pressed to 
-compute the result), the full debug output from the parser can be seen by 
-selection <code>Options|View parser output</code>. For the GLR parser, this 
+compute the result), the full debug output from the parser can be seen in a tall
+text area to the right of the calculator. For the GLR parser, this text area also
 shows the state of the various stacks and expression trees after each input 
-token shift, and each reduction. Part way through the parse, the multiple 
+token shift, and reduction. Part way through the parse, the multiple 
 expression stacks can be seen. Similarly the calls to the merge function are 
 clearly identified, with the subsequent reduction in the number of candidate 
 parser stacks.</p>
 <p>The source code and grammar files for the projects in this 
-example are included in the parser toolkit download file <code>ParseLR.zip</code>, 
-and when unzipped will be found in the <code>CalculatorDemoExample</code> 
+example are included in the <code>CalculatorExample</code> 
 folder.</p>
