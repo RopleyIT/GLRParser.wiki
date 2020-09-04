@@ -78,7 +78,7 @@ decision be made later in the parse, you may have more information to help
 you make the correct decision. However, the parse trees passed to the merge
 function will be deeper and more complicated to navigate.</p>
 <p>Examine the merge code found in the description of
-<a href="GLRMergeFunctions.html">how to write inline merge functions</a>. See 
+<a href="GLR-Merge-Functions">how to write inline merge functions</a>. See 
 how the top two levels of the tree beneath the expression node are inspected to 
 see which way round the tree should be based on operator precedence. Notice the 
 use of the <code>Children</code> property, and the checks that the various child 
