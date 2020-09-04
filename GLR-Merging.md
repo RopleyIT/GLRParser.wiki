@@ -162,4 +162,4 @@ grammar. These would all therefore reduce to the grammar entry symbol (as passed
 in the parentheses after the <code>grammar</code> keyword). Hence a merge 
 function on the entry symbol would make the ultimate decision on which parse it 
 considers to be valid.</p>
-<p>The next question to answer therefore, is <a href="GLRMergeFunctions.html">how do we write merge functions</a> for our GLR grammars?</p>
+<p>The next question to answer therefore, is <a href="GLR-Merge-Functions">how do we write merge functions</a> for our GLR grammars?</p>
