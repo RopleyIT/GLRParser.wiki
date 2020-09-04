@@ -63,7 +63,12 @@ added to a source code project and compiled into that application before the
 parser can be run. An advantage of the offline parser is that there is no 
 startup cost in compiling the grammar description into executable code.</p>
 </section>
-
+<section><h2>Licensing</h2>
+<p>This software is licensed under the 
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">Lesser GNU Public Licence</a>. 
+There are more details on liability and warranties on the 
+<a href="Disclaimers">Disclaimers and Warranties</a> 
+page.</p></section>
 <section>
 <h2>Documentation</h2>
 <p>The description of how to write a grammar for consumption by the parser 
