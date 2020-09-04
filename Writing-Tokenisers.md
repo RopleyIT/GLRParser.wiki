@@ -14,20 +14,19 @@ FSM</code> class.</p>
 fed to it for it to parse and act upon. The data structure the parser or state 
 machine consumes a 
 sequence of is:</p>
-<div class="divSrcCodeBlock"><pre><code>
-    public interface IToken
+<pre><code>    public interface IToken
     {
         /// &lt;summary&gt;
         /// The weakly-typed representation of the type of event,
         /// being a member of the list of token types retrieved
         /// from the parser's Tokens two way map by name lookup.
         /// &lt;/summary&gt;
-
+&nbsp;
         int Type
         {
             get;
         }
-
+&nbsp;
         /// &lt;summary&gt;
         /// Data captured by the tokeniser that
         /// accompanies the input token type. For
@@ -35,25 +34,25 @@ sequence of is:</p>
         /// INTEGER, and the Value property would
         /// be the parsed value of that integer.
         /// &lt;/summary&gt;
-
+&nbsp;
         object Value
         {
             get;
             set;
         }
-
+&nbsp;
         /// &lt;summary&gt;
         /// Positional information for where the token came from.
         /// Could be the line number from which the token came,
         /// or a token number in a sequence.
         /// &lt;/summary&gt;
-        
+&nbsp;        
         string Position
         {
             get;
         }
     }
-</code></pre></div>
+</code></pre>
 <p>In this data structure, the <code>Type</code> property is an integer 
 representation of the kind of token that was received from the tokeniser. The 
 names and values for each of these token types are specified in the input 
@@ -94,8 +93,7 @@ output stream attached to the parser.</p>
 <p>&nbsp;The input tokeniser is usually constructed to 
 implement an <code>IEnumerable&lt;IToken&gt;</code> so that the tokeniser itself can be passed as 
 the argument to the <code>Parse</code> method of the parser object:</p>
-<div class="divSrcCodeBlock"><pre><code>
-public class MyTokeniser : <strong>IEnumerable&lt;IToken&gt;</strong>
+<pre><code>public class MyTokeniser : <strong>IEnumerable&lt;IToken&gt;</strong>
 {
     /// &lt;summary&gt;
     /// Constructor for our tokeniser. Is passed the
@@ -103,49 +101,47 @@ public class MyTokeniser : <strong>IEnumerable&lt;IToken&gt;</strong>
     /// values, so that the tokeniser can return the
     /// correct token types in each IToken.
     /// &lt;/summary&gt;
-    
+&nbsp;    
     public MyTokeniser(TextReader src, TwoWayMap&lt;string, int&gt; tokens)
     {
         // ... store the token map and input stream somewhere ...
     }
-    
+&nbsp;    
     <strong>/// &lt;summary&gt;
     /// Return a strongly-typed enumerator over the
     /// set of tokens in the input stream.
     /// &lt;/summary&gt;
     /// &lt;returns&gt;The token stream enumerator&lt;/returns&gt;
-
+&nbsp;
     public IEnumerator&lt;IToken&gt; GetEnumerator()
     {
         return somethingInThisClass.GetEnumerator();
     }
-
+&nbsp;
     /// &lt;summary&gt;
     /// Return an enumerator over the
     /// set of tokens in the input stream.
     /// &lt;/summary&gt;
     /// &lt;returns&gt;The token stream enumerator&lt;/returns&gt;
-
+&nbsp;
     IEnumerator System.Collections.IEnumerable.GetEnumerator()
     {
         return somethingInThisClass.GetEnumerator();
     }</strong>
 }
-</code></pre></div>
+</code></pre>
 <h2>Attaching the tokeniser to a parser</h2>
 <p>
-
 The input tokeniser is attached to its parser at the moment of beginning a 
 parse. The <code>Parsing.Parser</code> class, which is the base class of the 
 application-specific parser class, has a method called <code>Parse</code> that is passed an 
 enumerable of <code>IToken</code> objects. If we have structured the tokeniser 
 so that it implements the enumerable interface, some sample implementation code 
 might be:</p>
-<div class="divSrcCodeBlock"><pre><code>
-    MyParser p = ParserFactory&lt;MyParser&gt;.CreateInstance();
+<pre><code>    MyParser p = ParserFactory&lt;MyParser&gt;.CreateInstance();
     MyTokeniser t = new MyTokeniser(someSource, p.Tokens);
     bool success = p.Parse(t);
-</code></pre></div>
+</code></pre>
 <p>
 Notice how the parser has a property <code>Tokens</code> that exposes the
 two way map between token names and their values as captured from the
@@ -164,11 +160,10 @@ application-specific state machine class, has a method called <code>Run</code> t
 enumerable of <code>IToken</code> objects. If we have structured the tokeniser 
 so that it implements the enumerable interface, some sample implementation code 
 might be:</p>
-<div class="divSrcCodeBlock"><pre><code>
-    MyFSM p = FSMFactory&lt;MyFSM&gt;.CreateInstance();
+<pre><code>    MyFSM p = FSMFactory&lt;MyFSM&gt;.CreateInstance();
     MyTokeniser t = new MyTokeniser(someSource, p.Tokens);
     bool success = p.Run(t);
-</code></pre></div>
+</code></pre>
 <p>
 Notice how the state machine has a property <code>Tokens</code> that exposes the
 two way map between token names and their values as captured from the
