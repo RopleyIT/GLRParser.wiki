@@ -67,7 +67,7 @@ startup cost in compiling the grammar description into executable code.</p>
 <p>This software is licensed under the 
 <a href="https://www.gnu.org/licenses/lgpl-3.0.html">Lesser GNU Public Licence</a>. 
 There are more details on liability and warranties on the 
-<a href="Disclaimers">Disclaimers and Warranties</a> 
+<a href="Disclaimer">Disclaimers and Warranties</a> 
 page.</p></section>
 <section>
 <h2>Documentation</h2>
