@@ -32,11 +32,10 @@ in <code>Parsing.DLL</code>, so all you need to ensure is that your application 
 parser class inherits from <code>Parsing.FSM</code>.</p>
 <p>An example of the structure of your source file containing your application-specific 
 state machine class might be:</p>
-<div class="divSrcCodeBlock"><pre><code>
-using Parsing;
-
+<pre><code>using Parsing;
+&nbsp;
 // ... other using statements ...
-
+&nbsp;
 namespace MyApplication
 {
     public class MyFSM : FSM
@@ -44,7 +43,7 @@ namespace MyApplication
         // ... Application specific class members here ...
     }
 }
-</code></pre></div>
+</code></pre>
 <p>
 Your state machine will represent a single object that acts as the interface to any
 data structures that are being built or manipulated while the state machine is
@@ -72,29 +71,28 @@ true</code> if the event should be accepted at this point and the transition
 taken, or
 <code>false</code> if it is not the correct transition to be taken. An example of a guard 
 function named <code>PluralNoun</code> is given in the parser class below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-using Parsing;
-
+<pre><code>using Parsing;
+&nbsp;
 namespace MyApplication
 {
     public class MyFSM : FSM
     {
         // Application specific class members
-        
+&nbsp;        
         public int PluralCount { get; set; }
-        
+&nbsp;        
         public void BumpPlural()
         {
             PluralCount++;
         }
-        
+&nbsp;        
         <strong>public bool PluralNoun()
         {
             return mostRecentWord.ToString().EndsWith("s");
         }</strong>
     }
 }
-</code></pre></div>
+</code></pre>
 <p>
 As a guide to writing boolean guard functions, try to 
 arrange that each function evaluates a single truth 
@@ -120,9 +118,8 @@ state machine expects the application-specific state machine class (<code>TState
 to have a default constructor. An example of some suitable creation and initialisation 
 code is given below. Note that the <code>FSMFactory&lt;TStateMachine&gt;</code> 
 methods are described elsewhere.</p>
-<div class="divSrcCodeBlock"><pre><code>
-    FSMFactory&lt;MyFSM&gt;.InitializeFromGrammar( ... args ... );
+<pre><code>    FSMFactory&lt;MyFSM&gt;.InitializeFromGrammar( ... args ... );
     MyFSM myFSM = FSMFactory&lt;MyFSM&gt;.CreateInstance();
     myFSM.SomeMemberProperty = someValue;
-</code></pre></div>
+</code></pre>
 
