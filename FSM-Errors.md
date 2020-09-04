@@ -31,7 +31,7 @@ abort at the unrecognised input event.</p>
 <p>When creating an inline state machine, an argument to the
 <code>FSMFactory&lt;T&gt;.InitializeFromGrammar</code> method tells it 
 which of these two types of error handling to build into the state machine engine. 
-This is discussed <a href="InstantiatingInlineFSMs.html">later</a> 
+This is discussed <a href="Instantiating-Inline-FSMs">later</a> 
 when describing how to create inline state machines.</p>
 <p>If debug logging is enabled for the state machine by providing a debug <code>
 TextWriter</code> to the FSM instance, suitable output log entries will be made 
