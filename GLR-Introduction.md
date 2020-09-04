@@ -51,20 +51,20 @@ that sequence.</p>
 <h2>Documentation</h2>
 <p>In order to be able to write the grammar for and use a GLR parser created by 
 ParseLR, you should have a good understanding of how to write the grammar and 
-code for an LR(1) parser, as described in the <a href="default.html">LR(1) 
+code for an LR(1) parser, as described in the <a href="Home">LR(1) 
 documentation</a> for ParseLR. You then will need to read the following pages:</p>
 <ul>
-	<li><a href="GLRMerging.html">Learn about merging</a> stacks on reduction to 
+	<li><a href="GLR-Merging">Learn about merging</a> stacks on reduction to 
 	a particular non-terminal symbol, and how to extend the ParseLR input 
 	grammar files to support stack merging;</li>
-	<li><a href="GLRMergeFunctions.html">Writing merge resolution functions</a> 
+	<li><a href="GLR-Merge-Functions">Writing merge resolution functions</a> 
 	inline in the grammar and offline in the parser class;</li>
-	<li>The <code>NonTerminalToken</code> class and <a href="GLRActions.html">
+	<li>The <code>NonTerminalToken</code> class and <a href="GLR-Actions">
 	deferred reduction actions</a>;</li>
-	<li><a href="GLRParser.html">The <code>GeneralisedParser</code> class</a></li>
+	<li><a href="GLR-Parser">The <code>GeneralisedParser</code> class</a></li>
 </ul>
-<p>There is also an implementation of <a href="GLRCalculatorExample.html">the 
+<p>There is also an implementation of <a href="GLR-Calculator-Example">the 
 calculator example using a GLR parser</a> to resolve operator precedence. A 
-description of the code will be found here. As this is built into the existing 
+description of the code will be found there. As this is built into the existing 
 calculator demo as an alternative grammar implementation, you can visit the same 
 code to compare the LR(1) implementation against the GLR implementation.</p>
