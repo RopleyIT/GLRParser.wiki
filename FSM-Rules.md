@@ -7,18 +7,18 @@ transition, any action that must be executed when that event-guard pair occur in
 that state, and the next state that the state machine will jump to.</p>
 <p>As an example, we shall consider a rule from the pedestrian crossing 
 controller state machine whose complete grammar has been seen previously
-<a href="FSMSection.html">here</a>:</p>
-<div class="divSrcCodeBlock"><pre><code>    // Once the lights have gone green, there is a
+<a href="FSM-Section">here</a>:</p>
+<pre><code>    // Once the lights have gone green, there is a
     // minimum interval they must remain green before
     // the controller will respond to the next button press.
-
+&nbsp;
     TimedGreen: 
         TIMERTICK[ButtonWasPressed] Yellow
         { SetLightYellow(); SetYellowTimer(); }
     |   BUTTONPRESS TimedGreen
         { RecordButtonPressed(); }
     |   TIMERTICK[!ButtonWasPressed] Green
-    ;  </code></pre></div>
+    ;  </code></pre>
 <p>Notice the basic syntax for a state description. The name of a state that is 
 being defined is followed by a colon. This is then followed by a list of 
 transition descriptions, separated from each other by the vertical bar 
@@ -68,7 +68,7 @@ had happened on the crossing that warranted stopping the traffic for an
 indefinite period of time. In this case, regardless of which state we were 
 arriving at the <code>AllRed</code> state from, we would want to execute the action function
 <code>SetLightRed</code>. The <code>AllRed</code> state description might now be rewritten as follows:</p>
-<div class="divSrcCodeBlock"><pre><code>    AllRed: 
+<pre><code>    AllRed: 
         <strong>entry</strong>
         <strong>{ SetLightRed(); }</strong>
         TIMERTICK RedAndYellow
@@ -76,7 +76,7 @@ arriving at the <code>AllRed</code> state from, we would want to execute the act
     |   BUTTONPRESS AllRed
         { RecordButtonPressed(); }
     ;</code></pre>
-</div>
+
 <p>Note that the <code>Yellow</code> state's transition to the <code>AllRed</code> 
 state on a <code>TIMERTICK</code> event would now no longer need the <code>
 SetLightRed</code> action as it is implied by the <code>entry</code> action 
