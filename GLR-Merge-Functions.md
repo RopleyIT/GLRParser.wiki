@@ -26,9 +26,9 @@ later reduction in a different merge function, either make no assignment to
 <p>The example code below shows how the inline merge function code for the GLR 
 calculator example could be written. The remainder of the grammar for this 
 example was described in the
-<a href="GLRMerging.html">introduction to GLR 
+<a href="GLR-Merging">introduction to GLR 
 merging</a>. Details of this full working example will be found
-<a href="CalcExample.html">here</a>.</p>
+<a href="Calculator-Example">here</a>.</p>
 <pre><code>
     expression:
         leafExpression
@@ -117,4 +117,4 @@ grammar.</p>
 <p>From the above example, it is clear that the arguments <code>$0</code> and
 <code>$1</code>, together with the result variable <code>$$</code> have an 
 indexable property named <code>Children</code>. These items are of the type
-<code>NonTerminalToken</code> which is described <a href="GLRActions.html">next</a>.</p>
+<code>NonTerminalToken</code> which is described <a href="GLR-Actions">next</a>.</p>
