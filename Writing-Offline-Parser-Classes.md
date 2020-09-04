@@ -35,13 +35,12 @@ in the same compiled assembly. This is necessary for the parser factory to
 be able to find the parser class when an instance is to be constructed.
 </p>
 <p>An example of the non auto-generated part of the parser class is given below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-// References will have been added to the project for Parsing.dll and
+<pre><code>// References will have been added to the project for Parsing.dll and
 // ParserGenerator.dll. Suitable using statements appear here:
-
+&nbsp;
 using Parsing;
 using ParserGenerator;
-
+&nbsp;
 namespace MyApplication
 {
     public class MyParser : Parser
@@ -51,7 +50,7 @@ namespace MyApplication
         // could have been written in the grammar
         // under the definition of PluralNoun
         // in the guards section of the grammar.
-        
+&nbsp;        
         public bool PluralNoun(object arg)
         {
             return arg.ToString().EndsWith("s");
@@ -59,7 +58,6 @@ namespace MyApplication
     }
 }
 </code></pre>
-</div>
 <h2>Construction</h2>
 <p>
 The default (parameterless) constructor for your offline parser will be called automatically from
@@ -74,13 +72,12 @@ To create an instance of the parser for an offline generated and compiled
 parser, you will invoke the static <code>CreateInstance()</code> method 
 of the parser factory.
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-// References will have been added to the project for Parsing.dll and
+<pre><code>// References will have been added to the project for Parsing.dll and
 // ParserGenerator.dll. Suitable using statements appear here:
-
+&nbsp;
 using Parsing;
 using ParserGenerator;
-
+&nbsp;
 namespace MyApplication
 {
     public class MyParser : Parser
@@ -90,19 +87,19 @@ namespace MyApplication
         // written here, as they are captured
         // from inline code in the grammar
         // description.
-        
+&nbsp;        
         public bool PluralNoun(object arg)
         {
             return arg.ToString().EndsWith("s");
         }
     }
-    
+&nbsp;    
     ... Client code creating a parser instance ...
-    
+&nbsp;    
     <strong>MyParser myParser =</strong>
         <strong>ParserFactory&lt;MyParser&gt;.CreateInstance();</strong>
-        
+&nbsp;        
     ... Use the parser to parse input ...
 }
-</code></pre></div>
+</code></pre>
 
