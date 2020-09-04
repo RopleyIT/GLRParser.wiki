@@ -30,8 +30,7 @@ that non-terminal token has been observed.</p>
 Written using the grammar rule syntax, assuming <code>SIGN</code>, <code>PERIOD</code> and 
 <code>DIGIT</code> are 
 terminal token types, the following group of rules describe valid real numbers:</p>
-<pre><code>
-realNumber: optSign digits optFractionalPart ;
+<pre><code>realNumber: optSign digits optFractionalPart ;
 &nbsp;
 optSign: SIGN ;
 optSign: ;
@@ -96,8 +95,7 @@ separate the several rules that all reduce to the same non-terminal using the
 'or' operator, which is the same vertical bar character used for bitwise-or in 
 the C family of languages. Hence the grammar rules 
 above would more commonly be written as:</p>
-<pre><code>
-realNumber:
+<pre><code>realNumber:
     optSign digits optFractionalPart 
 ;
 &nbsp;
