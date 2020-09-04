@@ -15,7 +15,7 @@ action section elsewhere in this documentation.</p>
 <pre><code>    // Once the lights have gone green, there is a
     // minimum interval they must remain green before
     // the controller will respond to the next button press.
-
+&nbsp;
     TimedGreen: 
         TIMERTICK[ButtonWasPressed] Yellow
         {
@@ -29,10 +29,10 @@ action section elsewhere in this documentation.</p>
     ;  
 </code></pre>
 
-Notice that it is still permitted to use the inline action handler syntax even for
+<p>Notice that it is still permitted to use the inline action handler syntax even for
 off-line state machines. You cannot however use the form described in this page when
 creating a grammar description to be used in an inline state machine, as source 
 code compilation into the current application via a dynamically compiled 
-assembly is not supported.
+assembly is not supported.</p>
 
 
