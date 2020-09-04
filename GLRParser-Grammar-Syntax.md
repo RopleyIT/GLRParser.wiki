@@ -13,7 +13,7 @@ Studio or other C# development environment you are using. References to the
 Parsing.dll and ParserGenerator.dll libraries are added to the project, and the 
 project compiled.</p>
 <p>The process of constructing an input tokeniser is described
-<a href="WritingTokenisers.html">elsewhere</a>. Here we focus on the contents of the input grammar 
+<a href="Writing-Tokenisers">elsewhere</a>. Here we focus on the contents of the input grammar 
 file.</p>
 <h2>Structure of input grammar file</h2>
 <p>The input grammar file contains between two and four discrete sections. These 
@@ -50,27 +50,25 @@ the top level rule name in the grammar that must have been parsed for the
 grammar to be recognised as complete. All sections have bodies enclosed in 
 curly braces.</p>
 <h2>Example</h2>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 options
 {
     ... options go here ...
 }
-
+&nbsp;
 events
 {
     ... events or tokens go here ...
 }
-
+&nbsp;
 guards
 {
     ... guard condition function names here ...
 }
-
+&nbsp;
 grammar(rootSymbol)
 {
     ... grammar description goes here ...
 }
-</code></pre></div>
-</body>
+</code></pre>
 
-</html>
