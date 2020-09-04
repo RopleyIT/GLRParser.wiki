@@ -67,7 +67,7 @@ section:</p>
 </table></div>
 
 <h2>Example</h2>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 options
 {
     assemblyref SomeAssembly.dll, // An externally referenced assembly
@@ -76,5 +76,5 @@ options
     namespace MyApplication,      // Set the enclosing namespace for the application
     parserclass MyParser          // Note the absence of a trailing comma
 }
-</code></pre></div>
+</code></pre>
 
