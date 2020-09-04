@@ -8,12 +8,12 @@
 	been done by writing several rules, some of them recursive. For example, if 
 	we wanted to write a rule in which the token <code>optToken</code> was optional, we might 
 	end up writing a set of rules as follows:</p>
-<div class="divSrcCodeBlock"><pre><code>rule: precedingTokens optionalToken followingTokens ;
-
+<pre><code>rule: precedingTokens optionalToken followingTokens ;
+&nbsp;
 optionalToken :
     optToken
 |
-;</code></pre></div>
+;</code></pre>
 <p>
 	The action functions or inline action code blocks for the three rules would need
 	to be structured so that the top rule received back, say, a null object from the
@@ -23,12 +23,12 @@ optionalToken :
 	Similarly, if we wanted to implement a list of zero to many instances of a token,
 	we would write a pair of child rules using recursion to implement the list:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: precedingTokens optionalTokenList followingTokens ;
-
+<pre><code>rule: precedingTokens optionalTokenList followingTokens ;
+&nbsp;
 optionalTokenList :
     optionalTokenList optToken
 |
-;</code></pre></div>
+;</code></pre>
 <p>
 	The recursive rule allows reductions to accept a list of zero or more consecutive 
 	<code>optToken</code>
@@ -41,12 +41,12 @@ optionalTokenList :
 <p>
 	A similar construct can be used for a list of one to many instances of an element:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: precedingTokens tokenList followingTokens ;
-
+<pre><code>rule: precedingTokens tokenList followingTokens ;
+&nbsp;
 tokenList :
     tokenList optToken
 |	optToken
-;</code></pre></div>
+;</code></pre>
 <p>
 	ParseLR grammars have an abbreviated construct that allows optional, optional lists, and
 	non-empty lists of tokens to be directly represented in a grammar rule. Internally, the
@@ -84,7 +84,7 @@ tokenList :
 	optional, the second was an optional list, and the third a non-empty list, we might
 	write the rule in the form:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: first? second* third+ ;</code></pre></div>
+<pre><code>rule: first? second* third+ ;</code></pre>
 </section>
 <section>
 <h2>Multiplicity Actions</h2>
@@ -101,7 +101,7 @@ tokenList :
 <p>
 	An example of a rule accessing the individual elements in a list is shown below:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: 
+<pre><code>rule: 
     child*
     {
         <strong>List&lt;object&gt; children = $0 as List&lt;object&gt;;</strong>
@@ -109,13 +109,13 @@ tokenList :
         	DoSomethingWithString((string)o);
     }
 ;
-
+&nbsp;
 child:
     someTokens
     {
-    	$$ = SomethingThatGetsAStringFrom($0);
+        $$ = SomethingThatGetsAStringFrom($0);
     }
-;</code></pre></div>
+;</code></pre>
 <p>
 	The extraction and casting to actual type of each of the arguments in a 
 	<code>List&lt;object&gt;</code> is tedious
@@ -130,7 +130,7 @@ child:
 	<code>using</code> statement at the top of the
 	source file. An example of its use is shown below:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: 
+<pre><code>rule: 
     child*
     {
         <strong>IList&lt;string&gt; children = AsList&lt;string&gt;($0);</strong>
@@ -138,13 +138,13 @@ child:
         	DoSomethingWithString(s);
     }
 ;
-
+&nbsp;
 child:
     someTokens
     {
-    	$$ = SomethingThatGetsAStringFrom($0);
+        $$ = SomethingThatGetsAStringFrom($0);
     }
-;</code></pre></div>
+;</code></pre>
 <p>
 Similarly for optional tokens (those using the '?' as their multiplicity indicator) it is
 not intuitive to treat these as a collection using the <code>AsList&lt;T&gt;</code> helper
@@ -153,7 +153,7 @@ method. There is an interface in the <code>Parsing</code> namespace called
 the generic property <code>T Value</code>. This allows the writer of action code in
 grammars to use a helper function <code>AsOptional&lt;T&gt;($N)</code> to return an
 instance of this interface. An example of its use appears below:</p>
-<div class="divSrcCodeBlock"><pre><code>rule: 
+<pre><code>rule: 
     child?
     {
         <strong>IOptional&lt;string&gt; child = AsOptional&lt;string&gt;($0);</strong>
@@ -161,14 +161,13 @@ instance of this interface. An example of its use appears below:</p>
         	DoSomethingWithString(<strong>child.Value</strong>);
     }
 ;
-
+&nbsp;
 child:
     someTokens
     {
-    	$$ = SomethingThatGetsAStringFrom($0);
+        $$ = SomethingThatGetsAStringFrom($0);
     }
-;</code></pre></div>
-
+;</code></pre>
 </section>
 <section>
 <h2>Multiplicity and Guard Conditions</h2>
@@ -187,18 +186,18 @@ child:
 	the guard condition that determines when the list is finished. To capture 
 	this, guard conditions may be placed before and/or after the multiplicity 
 	symbol. Consider the following example:</p>
-<div class="divSrcCodeBlock"><pre><code>rule: 
-    rule : earlierTokens <strong>token[GuardOnEach]*[GuardOnWholeList]</strong> laterTokens ;</code></pre></div>
+<pre><code>rule: 
+    rule : earlierTokens <strong>token[GuardOnEach]*[GuardOnWholeList]</strong> laterTokens ;</code></pre>
 <p>
 	In this rule, <code>GuardOnEach</code> is tested for each instance of <code>token</code> for it to be
 	recognised. <code>GuardOnWholeList</code> must be true for the end of the list. In
 	practice, the parser generator expands this rule internally as follows:
 </p>
-<div class="divSrcCodeBlock"><pre><code>rule: 
+<pre><code>rule: 
     rule : earlierTokens zeroToMany_token_GuardOnEach[GuardOnWholeList] laterTokens ;
     zeroToMany_token_GuardOnEach : zeroToMany_token_GuardOnEach token[GuardOnEach]
     |
-    ;</code></pre></div>
+    ;</code></pre>
 <p>
 	Similar expansions handle the multiplicities '+' and '?'.
 </p>
