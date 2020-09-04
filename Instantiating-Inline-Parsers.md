@@ -11,8 +11,7 @@ can be created, a parser factory must be initialised from its input
 grammar description, and from a pre-existing application-specific parser 
 class that implements any non-inline action and guard functions required by the parser. The details for 
 the parser factory initialisation method and its parameters are given below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-public static void ParserFactory&lt;TParser&gt;.InitializeFromGrammar
+<pre><code>public static void ParserFactory&lt;TParser&gt;.InitializeFromGrammar
 (
     TextReader input,
     TextWriter tabOut,
@@ -21,7 +20,7 @@ public static void ParserFactory&lt;TParser&gt;.InitializeFromGrammar
     bool generalisedParser,
     TextWriter sourceOutput = null
 );
-</code></pre></div>
+</code></pre>
 <p>
 The method reads a character stream that
 contains the input grammar description in ParseLR grammar format, and creates 
@@ -39,7 +38,7 @@ application, all within the method.
 		<td>This generic type parameter should be substituted with the class name
 		for the application-specific parser class that is expected by the
 		input grammar. This parser class is described 
-		<a href="WritingInlineParserClasses.html">elsewhere</a>, but basically
+		<a href="Writing-Inline-Parser-Classes">elsewhere</a>, but basically
 		should provide any named action and guard functions needed by the grammar
 		description, and not written as inline code directly in the grammar.</td>
 	</tr>
@@ -112,9 +111,8 @@ might be created, as in workflow applications for example, is directly supported
 by this parser factory design.
 </p>
 <p>The method is described below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-public static TParser CreateInstance();
-</code></pre></div>
+<pre><code>public static TParser CreateInstance();
+</code></pre>
 <p>
 When this method is invoked, it uses the parser state machine structure from the
 parser factory to create a new instance of a parser that can parse input tokens
@@ -138,8 +136,7 @@ shifts and reductions executed by the parser, albeit in a more succinct form tha
 DEBUG. The DEBUG level is always used on the parser's DebugStream if this is 
 not null. The default level if not otherwise set is WARN. See the example below:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-MyParser p = ParserFactory&lt;MyParser&gt;.CreateInstance();
+<pre><code>MyParser p = ParserFactory&lt;MyParser&gt;.CreateInstance();
 p.ErrorLevel = MessageLevel.VERBOSE;
-</code></pre></div>
+</code></pre>
 
