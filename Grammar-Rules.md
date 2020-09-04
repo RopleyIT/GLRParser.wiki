@@ -30,18 +30,17 @@ that non-terminal token has been observed.</p>
 Written using the grammar rule syntax, assuming <code>SIGN</code>, <code>PERIOD</code> and 
 <code>DIGIT</code> are 
 terminal token types, the following group of rules describe valid real numbers:</p>
-<div class="divSrcCodeBlock"><pre><code>
-realNumber: optSign digits optFractionalPart ;
-
+<pre><code>realNumber: optSign digits optFractionalPart ;
+&nbsp;
 optSign: SIGN ;
 optSign: ;
-
+&nbsp;
 digits: digits DIGIT ;
 digits: DIGIT ;
-
+&nbsp;
 optFractionalPart: PERIOD digits ;
 optFractionalPart: ;       
-</code></pre></div>
+</code></pre>
 <p>Notice the basic syntax for a grammar rule. A single non-terminal token 
 that is being defined appears to the left of a colon character. After the colon 
 appear zero or more terminal or non-terminal tokens. The whole grammar rule is 
@@ -96,27 +95,25 @@ separate the several rules that all reduce to the same non-terminal using the
 'or' operator, which is the same vertical bar character used for bitwise-or in 
 the C family of languages. Hence the grammar rules 
 above would more commonly be written as:</p>
-<div class="divSrcCodeBlock"><pre><code>
-realNumber:
+<pre><code>realNumber:
     optSign digits optFractionalPart 
 ;
-
+&nbsp;
 optSign: 
     SIGN 
 |   // This rule is empty
 ;
-
+&nbsp;
 digits: 
     digits DIGIT
 |   DIGIT
 ;
-
+&nbsp;
 optFractionalPart: 
     PERIOD digits
 |
 ;     
 </code></pre>
-</div>
 <p>
 Note that the layout used here is not required, as white space and newlines are
 merely separators. It is however a common layout so that the separate rules and
