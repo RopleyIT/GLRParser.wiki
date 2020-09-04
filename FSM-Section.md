@@ -16,8 +16,7 @@ and that the keyword is followed by the name of the starting state in the
 state machine, in this case '<code>Green</code>'. </p>
 <p>Following the <code>fsm</code> keyword and its starting state argument, the whole 
 body of the state machine description is contained between curly braces.</p>
-
-<div class="divSrcCodeBlock"><pre><code>options
+<pre><code>options
 {
     // assembly references, etc. in here ...
 }
@@ -36,29 +35,29 @@ guards
     // pedestrians are barred from crossing. This is
     // the state the controller is in while waiting
     // for slower pedestrians to complete their crossing.
-
+&nbsp;
     AllRed: 
         TIMERTICK RedAndYellow
         { SetLightRedAndYellow(); SetRedAndYellowTimer(); }
     |   BUTTONPRESS AllRed
         { RecordButtonPressed(); }
     ;
-
+&nbsp;
     // This is an English traffic light! In England
     // the lights go to both red and yellow lit up
     // for a few seconds between being red and green.
-
+&nbsp;
     RedAndYellow: 
         TIMERTICK TimedGreen
         { SetLightGreen(); SetGreenTimer(); }
     |   BUTTONPRESS RedAndYellow
         { RecordButtonPressed(); }
     ;
-
+&nbsp;
     // Once the lights have gone green, there is a
     // minimum interval they must remain green before
     // the controller will respond to the next button press.
-
+&nbsp;
     TimedGreen: 
         TIMERTICK[ButtonWasPressed] Yellow
         { SetLightYellow(); SetYellowTimer(); }
@@ -66,20 +65,20 @@ guards
         { RecordButtonPressed(); }
     |   TIMERTICK[!ButtonWasPressed] Green
     ;
-
+&nbsp;
     // After the minimum interval for the lights on green
     // has expired, the lights will stay on green indefinitely
     // unless a pedestrian presses the request to cross button.
-
+&nbsp;
     Green: 
         BUTTONPRESS Yellow
         { SetLightYellow(); RecordButtonPressed(); SetYellowTimer(); }
     ;
-
+&nbsp;
     // The yellow light is displayed for a few seconds between
     // green and red to tell traffic to stop at the light if
     // it is safe for them to do so.
-
+&nbsp;
     Yellow: 
         BUTTONPRESS Yellow
         { RecordButtonPressed(); }
@@ -89,14 +88,14 @@ guards
             ClearButtonPress(); SetWalkTimer();
         }
     ;
-
+&nbsp;
     // Once the lights have gone to red, we allow
     // pedestrians to cross the road.
-
+&nbsp;
     RedWalk: 
         BUTTONPRESS RedWalk
     |   TIMERTICK AllRed
         { SetLightDontWalk(); SetAllRedTimer(); }
     ;
-<strong>}</strong></code></pre></div>
+<strong>}</strong></code></pre>
 
