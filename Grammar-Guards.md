@@ -31,7 +31,7 @@ the correct cast can be applied to the <code>object</code> argument to gain acce
 <h2>Example</h2>
 <p>An example of a guards section containing the names of four guard-evaluating 
 methods from your parser:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 guards
 {
     IsFriendly,
@@ -39,26 +39,26 @@ guards
     Asleep,
     Alive
 }
-</code></pre></div>
+</code></pre>
 
 <p>An example of the parser class that provides these four method 
 implementations:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 namespace MyApplication
 {
     public partial class MyParser
     {
         ... other things ...
-        
+&nbsp;        
         <strong>public bool IsFriendly(object tokenValue)
         {
             return !(tokenValue as Animal).EatsHumans();
         }</strong>
-        
+&nbsp;        
         ... the other three guard methods ...
     }
 }
-</code></pre></div>
+</code></pre>
 <h2>Guards written inline</h2>
 <p>
 As mentioned above, you also have the option of writing the guard
@@ -79,7 +79,7 @@ the code block.</li>
 the example above, rewritten as an inline guard function. The remaining three 
 guard functions are written manually into the parser class in the way described 
 above:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 guards
 {
     IsFriendly
@@ -90,7 +90,7 @@ guards
     Asleep,
     Alive
 }
-</code></pre></div>
+</code></pre>
 <p>
 Interestingly this guard function makes a call on one
 of the other guards as part of its guard logic. Another
