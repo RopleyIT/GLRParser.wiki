@@ -64,8 +64,12 @@ parser can be run. An advantage of the offline parser is that there is no
 startup cost in compiling the grammar description into executable code.</p>
 </section>
 <section><h2>Licensing</h2>
-<p>This software is licensed under the 
-<a href="https://www.gnu.org/licenses/lgpl-3.0.html">Lesser GNU Public Licence</a>. 
+<p>This software was originally developed over a number of years by Sean D Smith
+in the early noughties, and was previously licensed under a custom licence. It is now
+licensed under the 
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">Lesser GNU Public Licence</a>, which
+explains why the latest source code is now available as a public
+GitHub-hosted repository. 
 There are more details on liability and warranties on the 
 <a href="Disclaimer">Disclaimers and Warranties</a> 
 page.</p></section>
