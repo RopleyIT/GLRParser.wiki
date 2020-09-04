@@ -33,24 +33,23 @@ response to a production being recognised, immediately prior to its
 reduction. Our aim is to show that the actions still get executed at the
 correct time and in the correct order, despite the transformations to
 the grammar:</p>
-<div class="divSrcCodeBlock"><pre><code>
-topRule: // The original top-level rule
+<pre><code>topRule: // The original top-level rule
    Z w {α0}
 |  w {α1};
-
+&nbsp;
 w: x y z[C1] V {α2}
 |  x y z[C1] x {α3};
-
+&nbsp;
 y: Y Y {α4}
 |  ε {α5};
-
+&nbsp;
 z: Z y {α6}
 |  y W {α7}
 |  ε {α8};
-
+&nbsp;
 x: X Y {α9}
 |  ε {α10};
-</code></pre></div>
+</code></pre>
 <p>
 The first transformation ensures you 
 start with an expanded top-level grammar rule, as required by LR parsers. This 
@@ -64,61 +63,58 @@ expansion among its productions. Thus in the extreme case of an empty grammar
 being a valid completion of the grammar, we have a token to which we can attach 
 a guard condition that has moved left through the grammar right up to the parent 
 rule. The grammar is rewritten below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-_start: SOF topRule; // Auto-expanded rule
-
+<pre><code>_start: SOF topRule; // Auto-expanded rule
+&nbsp;
 topRule: // The original top-level rule
    Z w{α0}
 |  w {α1};
-
+&nbsp;
 w: x y z[C1] V {α2}
 |  x y z[C1] x {α3};
-
+&nbsp;
 y: Y Y {α4}
 |  ε {α5};
-
+&nbsp;
 z: Z y {α6}
 |  y W {α7}
 |  ε {α8};
-
+&nbsp;
 x: X Y {α9}
 |  ε {α10};
-</code></pre></div>
+</code></pre>
 <p>Next, for each non-terminal with a guard condition, add a new set of productions
 for that non-terminal guard pair as the LHS of the production. The RHS will
 have its last token modified to take the same guard condition.</p>
-<div class="divSrcCodeBlock"><pre><code>
-_start: SOF topRule;
-
+<pre><code>_start: SOF topRule;
+&nbsp;
 topRule:
    Z w{α0}
 |  w {α1};
-
+&nbsp;
 w: x y z[C1] V {α2}
 |  x y z[C1] x {α3};
-
+&nbsp;
 y: Y Y {α4}
 |  {α5};
-
+&nbsp;
 z: Z y {α6}
 |  y W {α7}
 |  {α8};
-
+&nbsp;
 x: X Y {α9}
 |  {α10};
-
+&nbsp;
 z<sub>C1</sub>:
    Z y[C1] {α6}
 |  y W[C1] {α7}
 |  [C1] {α8};
-</code></pre></div>
+</code></pre>
 <p>Apply this rule recursively for any further non-terminals
 that the guard condition gets moved to in the expansion:</p>
-<div class="divSrcCodeBlock"><pre><code>
-y<sub>C1</sub>:
+<pre><code>y<sub>C1</sub>:
    Y Y[C1] {α4}
 |  [C1] {α5};
-</code></pre></div>
+</code></pre>
 <p>
 Now we notice that for some of the productions in the examples given above, some of the expansions result in a guard condition at the 
 beginning of the rule, rather than on a terminal or non-terminal 
@@ -129,16 +125,15 @@ condition but with no guard at the beginning of the rule (denoted
 using subscript φ), and a set beginning with the guard condition 
 (denoted using subscript ε) as follows:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-z<sub>φC1</sub>: Z y[C1] {α6}
+<pre><code>z<sub>φC1</sub>: Z y[C1] {α6}
 |    y W[C1] {α7};
-
+&nbsp;
 z<sub>εC1</sub>: [C1] {α8};
-
+&nbsp;
 y<sub>φC1</sub>: Y Y[C1] {α4};
-
+&nbsp;
 y<sub>εC1</sub>: [C1] {α5};
-</code></pre></div>
+</code></pre>
 <p>
 The carry-back guards now have to be applied to the rules in which 
 the guarded non-terminals appear. Any place in a rule where we see 
@@ -147,43 +142,38 @@ it with two rules. One rule merely replaces <code>r[C]</code> with <code>r<sub>�
 while the other rule in which we carry back the condition to the previous symbol 
 replaces <code>r[C]</code> with its empty set rule: <code>p: q[C] r<sub>εC</sub> s</code>. 
 In our grammar, this means we shall replace rules as follows:</p>
-<div class="divSrcCodeBlock"><pre><code>
-w: x y z<sub>φC1</sub> V {α2}
+<pre><code>w: x y z<sub>φC1</sub> V {α2}
 |  x y z<sub>φC1</sub> x {α3}
 |  x y[C1] z<sub>εC1</sub> V {α2}
 |  x y[C1] z<sub>εC1</sub> x {α3};
-</code></pre></div>
+</code></pre>
 <p>
 We also have a similar modification to apply in one of our previously added rules:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-z<sub>φC1</sub>: Z y<sub>φC1</sub> {α6}
+<pre><code>z<sub>φC1</sub>: Z y<sub>φC1</sub> {α6}
 |    Z[C1] y<sub>εC1</sub> {α6};
-</code></pre></div>
+</code></pre>
 <p>
 The newly written rules for <code>w</code> have uncovered some more non-terminals followed by 
 guard conditions (<code>y[C1]</code>), so we apply the same rule replacement steps in 
 <code>w</code> again, but for <code>y[C1]</code>:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-w: x y<sub>φC1</sub> z<sub>εC1</sub> V {α2}
+<pre><code>w: x y<sub>φC1</sub> z<sub>εC1</sub> V {α2}
 |  x[C1] y<sub>εC1</sub> z<sub>εC1</sub> V {α2}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> x {α3}
-|  x[C1] y<sub>εC1</sub> z<sub>εC1</sub> x {α3};</code></pre></div>
+|  x[C1] y<sub>εC1</sub> z<sub>εC1</sub> x {α3};</code></pre>
 <p>
 We now notice that the non-terminal and guard <code>x[C1]</code> has not been expanded yet, 
 so we need to apply that expansion:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-x<sub>φC1</sub>: X Y[C1] {α9};
-
+<pre><code>x<sub>φC1</sub>: X Y[C1] {α9};
+&nbsp;
 x<sub>εC1</sub>: [C1] {α10};
-</code></pre></div>
+</code></pre>
 <p>
 Causing the rules for <code>w</code> to be remodelled as:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-w: x y z<sub>φC1</sub> V {α2}
+<pre><code>w: x y z<sub>φC1</sub> V {α2}
 |  x y z<sub>φC1</sub> x {α3}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> V {α2}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> V {α2}
@@ -191,51 +181,47 @@ w: x y z<sub>φC1</sub> V {α2}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> x {α3}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> x {α3}
 |  [C1] x<sub>εC1</sub> y<sub>εC1</sub> z<sub>εC1</sub>;
-</code></pre></div>
+</code></pre>
 <p>
 As we now have caused carry-backs for w, so must we split the rules into two groups:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-w<sub>φ</sub>: x y z<sub>φC1</sub> V {α2}
+<pre><code>w<sub>φ</sub>: x y z<sub>φC1</sub> V {α2}
 |  x y z<sub>φC1</sub> x {α3}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> V {α2}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> V {α2}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> x {α3}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> x {α3};
-
+&nbsp;
 w<sub>εC1</sub>:
    [C1] x<sub>εC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> V {α2}
 |  [C1] x<sub>εC1</sub> y<sub>εC1</sub> z<sub>εC1</sub>;
-</code></pre></div>
+</code></pre>
 <p>
 As <code>w</code> has now been split into two sets of rules, one with a guard
 condition to be carried back, we next recursively apply carry-back rule rewrites 
 on all rules in the grammar containing w among the tokens on the right hand side of
 any production:</p>
-<div class="divSrcCodeBlock"><pre><code>
-topRule: Z w<sub>φ</sub> {α0}
+<pre><code>topRule: Z w<sub>φ</sub> {α0}
 | w<sub>φ</sub> {α1}
 | Z[C1] w<sub>εC1</sub> {α0}
 | [C1] w<sub>εC1</sub> {α1};
-</code></pre></div>
+</code></pre>
 <p>Once again, we now see that <code>topRule</code> has its own carry-back rule,
 so we split it into two groups:</p>
-<div class="divSrcCodeBlock"><pre><code>
-topRule<sub>φ</sub>: Z w<sub>φ</sub>{α0}
+<pre><code>topRule<sub>φ</sub>: Z w<sub>φ</sub>{α0}
 | w<sub>φ</sub> {α1};
 | Z[C1] w<sub>εC1</sub> {α0};
-
+&nbsp;
 topRule<sub>εC1</sub>: [C1] w<sub>εC1</sub> {α1};
-</code></pre></div>
+</code></pre>
 <p>
 Since this uncovers a carry back for <code>topRule</code> 
 that must be applied to rules containing 
 <code>topRule</code> in the RHS expansion, we rewrite 
 any rules in which <code>topRule</code> appears on the RHS:</p>
-<div class="divSrcCodeBlock"><pre><code>
-_start: SOF topRule<sub>φ</sub>
+<pre><code>_start: SOF topRule<sub>φ</sub>
 | SOF[C1] topRule<sub>εC1</sub>; 
-</code></pre></div>
+</code></pre>
 <p>
 Notice that by rewriting the extended starting rule to have a synthetic 
 terminal first token that precedes any real tokens in the input stream, we guarantee 
@@ -246,53 +232,52 @@ grammar contains a guard condition applied to a non-terminal. Guard
 conditions are always applied to preceding terminal tokens. The fully 
 reconstructed grammar is:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-_start:
+<pre><code>_start:
    SOF topRule<sub>φ</sub>
 |  SOF[C1] topRule<sub>εC1</sub>;
-
+&nbsp;
 topRule<sub>φ</sub>:
    Z w<sub>φ </sub>{α0}
 |  w<sub>φ</sub> {α1}
 |  Z[C1] w<sub>εC1 </sub>{α0};
-
+&nbsp;
 topRule<sub>εC1</sub>:
    w<sub>εC1</sub> {α1}; // Carries back [C1]
-
+&nbsp;
 w<sub>φ</sub>: x y z<sub>φC1</sub> V {α2}
 |  x y z<sub>φC1</sub> x {α3}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> V {α2}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> V {α2}
 |  x y<sub>φC1</sub> z<sub>εC1</sub> x {α3}
 |  x<sub>φC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> x {α3};
-
+&nbsp;
 w<sub>εC1</sub>: x<sub>εC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> V {α2} // Carries back [C1]
 |    x<sub>εC1</sub> y<sub>εC1</sub> z<sub>εC1</sub> x {α3}; // Carries back [C1]
-
+&nbsp;
 x: X Y {α9}
 |  {α10};
-
+&nbsp;
 x<sub>φC1</sub>: X Y[C1] {α9};
-
+&nbsp;
 x<sub>εC1</sub>: {α10}; // Carries back [C1]
-
+&nbsp;
 y: Y Y {α4}
 |  {α5};
-
+&nbsp;
 y<sub>φC1</sub>: Y Y[C1] {α4};
-
+&nbsp;
 y<sub>εC1</sub>: {α5}; // Carries back [C1]
-
+&nbsp;
 z: Z y {α6}
 |  y W {α7}
 |  {α8};
-
+&nbsp;
 z<sub>φC1</sub>: Z y<sub>φC1</sub> {α6}
 |    Z[C1] y<sub>εC1</sub> {α6}
 |    y W[C1] {α7};
-
+&nbsp;
 z<sub>εC1</sub>: {α8}; // Carries back [C1]
-</code></pre></div>
+</code></pre>
 <p>
 This can now be used to construct the first sets and item sets 
 for the LR(1) parser in the usual way. A few points to note 
