@@ -19,13 +19,13 @@ method with the correct guard function signature and name within the class <code
 MyApplication.MyFSM</code>.</p>
 <p>Each guard functon must be public, must return a boolean, and must take no 
 arguments. Any variables that the guard function needs access to in order to 
-determine wheter to return <code>false</code> or <code>true</code> must be 
+determine whether to return <code>false</code> or <code>true</code> must be 
 accessible from the context of the FSM class within which the guard function is 
 written.</p>
 <h2>Example</h2>
 <p>An example of a guards section containing the names of four guard-evaluating 
 methods from your parser:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 guards
 {
     IsFriendly,
@@ -43,16 +43,16 @@ namespace MyApplication
     public partial class MyFSM
     {
         ... other things ...
-        
+&nbsp;        
         <strong>public bool IsFriendly()
         {
             return !someAnimalOfInterest.EatsHumans();
         }</strong>
-        
+&nbsp;        
         ... the other three guard methods ...
     }
 }
-</code></pre></div>
+</code></pre>
 <h2>Guards in offline parser grammars</h2>
 <p>
 When your grammar is going to be converted into source code for a state machine using the 
@@ -74,7 +74,7 @@ the code block.</li>
 the example above, rewritten as an inline guard function. The remaining three 
 guard functions are written manually into the parser class in the way described 
 above:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 guards
 {
     IsFriendly
@@ -85,7 +85,7 @@ guards
     Asleep,
     Alive
 }
-</code></pre></div>
+</code></pre>
 <p>
 Interestingly this guard function makes a call on one
 of the other guards as part of its guard logic. Another
