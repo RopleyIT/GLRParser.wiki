@@ -21,7 +21,7 @@ namespace MyApplication
     public partial class MyFSM
     {
         ... other things ...
-        
+&nbsp;        
         public void InsertBolt()
         {
             ... perform some action compatible with
