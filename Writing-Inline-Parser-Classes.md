@@ -18,11 +18,10 @@ in <code>Parsing.DLL</code>, so all you need to ensure is that your application 
 parser class inherits from <code>Parsing.Parser</code>.</p>
 <p>An example of the structure of your source file containing your application 
 specific parser class might be:</p>
-<div class="divSrcCodeBlock"><pre><code>
-using Parsing;
-
+<pre><code>using Parsing;
+&nbsp;
 // ... other using statements ...
-
+&nbsp;
 namespace MyApplication
 {
     public class MyParser : Parser
@@ -30,7 +29,7 @@ namespace MyApplication
         // ... Application specific class members here ...
     }
 }
-</code></pre></div>
+</code></pre>
 <p>
 Your parser will represent a single object that acts as the interface to any
 data structures that are being built or manipulated while the parser is
@@ -48,19 +47,18 @@ function signature. For example, if we have an action called <code>BumpPlural</c
 it should have its implementation written inside your application-specific parser
 class as follows:
 </p>
-<div class="divSrcCodeBlock"><pre><code>
-using Parsing;
-
+<pre><code>using Parsing;
+&nbsp;
 // ... other using statements ...
-
+&nbsp;
 namespace MyApplication
 {
     public class MyParser : Parser
     {
         // Application specific class members
-        
+&nbsp;        
         <strong>public int PluralCount { get; set; }
-        
+&nbsp;        
         public void BumpPlural(object[] args)
         {
             if(someErrorOccurred)
@@ -73,7 +71,7 @@ namespace MyApplication
         }</strong>
     }
 }
-</code></pre></div>
+</code></pre>
 <p>
 Note the signature of the action method. It has a return type 
 of <code>void</code>, as the parsing
@@ -99,7 +97,7 @@ parser will either abort the current parse, or if error recovery has been
 enabled, will attempt to pop the parser state stack and shift input tokens until 
 a suitable resumption point has been reached. A description of how this error 
 recover mechanism functions is 
-given <a href="GrammarErrors.html">elsewhere</a>.</p>
+given <a href="Grammar-Errors">elsewhere</a>.</p>
 
 <h2>Guard functions</h2>
 <p>If your grammar requires guard functions to be evaluated for some of the 
@@ -114,22 +112,21 @@ guard expression to be placed alongside a non-terminal token, in which case the
 object argument is the value of the terminal token the guard is being tested 
 against. For more details of how guards on non-terminals are mapped back to 
 their respective terminal tokens, see the
-<a href="ParsingGuards.html">detailed article</a> describing this mapping.</p>
+<a href="Parsing-Guards">detailed article</a> describing this mapping.</p>
 <p>Guard functions should return a boolean result. This should be set to <code>
 true</code> if the token should be accepted at this point in the parse, and
 <code>false</code> if it is not appropriate at this point. An example of a guard 
 function named <code>PluralNoun</code> is given in the parser class below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-using Parsing;
-
+<pre><code>using Parsing;
+&nbsp;
 namespace MyApplication
 {
     public class MyParser : Parser
     {
         // Application specific class members
-        
+&nbsp;        
         public int PluralCount { get; set; }
-        
+&nbsp;        
         public void BumpPlural(object[] args)
         {
             if(someErrorOccurred)
@@ -140,14 +137,14 @@ namespace MyApplication
             else
                 PluralCount++;
         }
-        
+&nbsp;        
         <strong>public bool PluralNoun(object arg)
         {
             return arg.ToString().EndsWith("s");
         }</strong>
     }
 }
-</code></pre></div>
+</code></pre>
 <p>
 As a guide to writing boolean guard functions, try to 
 arrange that each function evaluates a single truth 
@@ -175,8 +172,7 @@ example of some suitable creation and initialisation code is given below. Note t
 <code>ParserFactory&lt;T&gt;.InitializeFromGrammar</code> and 
 <code>ParserFactory&lt;T&gt;.CreateInstance</code> 
 methods are described elsewhere.</p>
-<div class="divSrcCodeBlock"><pre><code>
-    ParserFactory&lt;MyParser&gt;.InitializeFromGrammar( ... args ... );
+<pre><code>    ParserFactory&lt;MyParser&gt;.InitializeFromGrammar( ... args ... );
     MyParser p = ParserFactory&lt;MyParser&gt;.CreateInstance();
     p.SomeMemberProperty = someValue;
-</code></pre></div>
+</code></pre>
