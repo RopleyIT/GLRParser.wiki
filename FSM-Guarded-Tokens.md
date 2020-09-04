@@ -22,6 +22,5 @@ following guard has the same meaning, albeit slightly less readable:</p>
 <div class="divSrcCodeBlock"><pre><code>
 Unattached : MEETSPARTNER[!Married &amp; (Tall &amp; Dark &amp; Handsome | Rich)] Attached;
 </code></pre></div>
-<p>Warning: a close inspection of what this guard condition implies may slightly 
-offend your scruples!</p>
+<p>Warning: No offence is intended in the content of this example!</p>
 
