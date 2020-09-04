@@ -67,8 +67,7 @@ section:</p>
 </table></div>
 
 <h2>Example</h2>
-<pre><code>
-options
+<pre><code>options
 {
     assemblyref SomeAssembly.dll, // An externally referenced assembly
     using System.Reflection,      // Clearly our application uses the reflection APIs
