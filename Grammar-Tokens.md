@@ -21,9 +21,9 @@ Parser generation creates a dictionary-like property in the parser factory
 whose name is <code>Tokens</code>. If you want to look up the value 
 that was allocated to the token with name <code>SQUIGGLE</code>, and your parser class is 
 named <code>MyParser</code>, the following code will obtain the token value:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 int squiggleTokenValue = ParserFactory&lt;MyParser&gt;.Tokens["SQUIGGLE"];
-</code></pre></div>
+</code></pre>
 <p>Note that the above process will be quite inefficient if called to look up 
 token values repeatedly while scanning input. It might be better to look these up 
 and cache them into named readonly integers, or perhaps assign values to the 
@@ -33,7 +33,7 @@ is no comma between the final entry and the closing curly brace. Each entry
 consists of the token name, and optionally an equals sign followed by an integer 
 numeric value.</p>
 <h2>Example</h2>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 tokens
 {
 	INTEGER = 1,     // Has a user-specified token value
@@ -45,7 +45,7 @@ tokens
 	LPAREN,
 	RPAREN
 }
-</code></pre></div>
+</code></pre>
 
 <p>Note that there are some reserved token names used internally by the parser generator, 
 which you should not use. These are currently: <code>EOF</code>, <code>SOF</code>,
