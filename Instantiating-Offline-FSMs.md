@@ -8,24 +8,23 @@ machine.</p>
 <p>In all other respects, the offline state machine behaves and is programmed like the in-line 
 state machine. A simple example showing the creation and use of two FSMs is given 
 below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-public void DemoTwoFSMs(TextReader input1, TextReader input2)
+<pre><code>public void DemoTwoFSMs(TextReader input1, TextReader input2)
 {
     // Create and use the first state machine
-    
+&nbsp;    
     MyFSM p = FSMFactory&lt;MyFSM&gt;.CreateInstance();
     p.ErrStream = new StringWriter();
     MyTokeniser t = new MyTokeniser(input1, p.Tokens);
     bool result1 = p.Run(t);
-    
+&nbsp;    
     // Create a second state machine
-    
+&nbsp;    
     MyFSM q = FSMFactory&lt;MyFSM&gt;.CreateInstance();
     q.ErrStream = new StringWriter();
     MyTokeniser u = new MyTokeniser(input2, q.Tokens);
     bool result2 = q.Run(u);
 }    
-</code></pre></div>
+</code></pre>
 <p>
 Careful use of thread pooling, or demultiplexing of input tokens based on which
 FSM they should be fed to, can enable the use of multiple state machines in the same
