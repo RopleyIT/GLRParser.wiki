@@ -35,7 +35,7 @@ event or token streams according to that grammar.
 		<td>This generic type parameter should be substituted with the class name
 		for the application-specific state machine class that is expected by the
 		input grammar. This class is described
-		<a href="WritingInlineFSMClasses.html">elsewhere</a>, but basically
+		<a href="Writing-Inline-FSM-Classes">elsewhere</a>, but basically
 		should provide the action and guard functions referenced by code embedded in the grammar
 		description.</td>
 	</tr>
