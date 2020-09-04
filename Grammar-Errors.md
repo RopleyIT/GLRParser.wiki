@@ -17,13 +17,13 @@ token. At this point it attempts to resume the parse from the subsequent token.<
 <p>In order to indicate in a grammar where to resume parsing, we need to use the 
 special token <code>error</code> followed by a terminal token, somewhere within a grammar 
 rule as in the following example:</p>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 AnOuterRule : SomeNonTerminal SomeOtherNonTerminal <strong>error SEMICOLON</strong>;
-
+&nbsp;
 SomeNonTerminal : x y EXPECTEDTERMINAL z;
-
+&nbsp;
 SomeOtherNonTerminal : a b c OTHERTERMINAL;
-</code></pre></div>
+</code></pre>
 <p>
 Imagine that we have just reduced <code>y</code> in <code>SomeNonTerminal</code>
 and the next input token is not <code>EXPECTEDNONTERMINAL</code>. With error
@@ -55,7 +55,6 @@ If you create a grammar containing the error token, but fail to enable the flags
 as described above, the error token will be treated as an unrecognised non-terminal
 symbol. Either the <code>ParseLR.exe</code> program will fail with error messages, or
 the <code>ParserFactory&lt;InlineParserClass&gt;.InitializeFromGrammar(...)</code>
-function will fail to create a
-parser at runtime.
+function will fail to create a parser at runtime.
 </p>
 
