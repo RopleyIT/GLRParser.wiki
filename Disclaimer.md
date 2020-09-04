@@ -49,6 +49,6 @@ terminal and non-terminal tokens. A brief description of this example is availab
 <a href="Sentence-Example">here</a>.</p>
 <p>Lastly, an example of an inline finite 
 state machine using the grammar-driven finite state machine generator in ParseLR 
-is described <a href="CrossingControllerExample.html">here</a>. This example 
+is described <a href="Pedestrian-Crossing-Controller-Example">here</a>. This example 
 implements a simple traffic light controlled pedestrian crossing.</p>
 
