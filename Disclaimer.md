@@ -46,7 +46,7 @@ expressions. More details about the example are given
 <p>The second example is a simplified English sentence parser. This example 
 is implemented using an inline parser, and also demonstrates the use of guard conditions on 
 terminal and non-terminal tokens. A brief description of this example is available 
-<a href="Sentence-Example">here</a>.</p>
+<a href="Sentence-Parsing-Example">here</a>.</p>
 <p>Lastly, an example of an inline finite 
 state machine using the grammar-driven finite state machine generator in ParseLR 
 is described <a href="Pedestrian-Crossing-Controller-Example">here</a>. This example 
