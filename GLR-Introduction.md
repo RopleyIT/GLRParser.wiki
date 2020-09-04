@@ -61,9 +61,9 @@ documentation</a> for ParseLR. You then will need to read the following pages:</
 	inline in the grammar and offline in the parser class;</li>
 	<li>The <code>NonTerminalToken</code> class and <a href="GLR-Actions">
 	deferred reduction actions</a>;</li>
-	<li><a href="GLR-Parser">The <code>GeneralisedParser</code> class</a></li>
+	<li>The <a href="GLR-Parser"><code>GeneralisedParser</code></a> class</li>
 </ul>
-<p>There is also an implementation of <a href="GLR-Calculator-Example">the 
+<p>There is also an implementation of <a href="Calculator-Example">the 
 calculator example using a GLR parser</a> to resolve operator precedence. A 
 description of the code will be found there. As this is built into the existing 
 calculator demo as an alternative grammar implementation, you can visit the same 
