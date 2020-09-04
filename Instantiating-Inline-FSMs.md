@@ -12,14 +12,13 @@ a pre-existing application-specific state machine
 class that implements the action and guard functions referred to by the state 
 machine grammar description. The details for 
 the method that initialises this factory and for its parameters are given below:</p>
-<div class="divSrcCodeBlock"><pre><code>
-public static void FSMFactory&lt;TStateMachine&gt;.InitializeFromGrammar
+<pre><code>public static void FSMFactory&lt;TStateMachine&gt;.InitializeFromGrammar
 (
     TextReader input,
     bool ignoreErrorEvents,
     TextWriter sourceOutput = null
 );
-</code></pre></div>
+</code></pre>
 <p>
 This method reads a character stream that
 contains the input grammar description in ParseLR grammar format, and creates an
