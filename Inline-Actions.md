@@ -29,8 +29,7 @@ the values returned for each token in the rule being reduced, and also notice th
 use of <code>$$</code> to set the value of the rule's left hand side token (adjectives)
 ready for when that token is later a token on the right side of a parent rule in which it
 too is later reduced.</p>
-<pre><code>
-    adjectives:
+<pre><code>    adjectives:
         adjectives ADJECTIVE
         {
             // Append adjective to list of all adjectives
@@ -82,8 +81,7 @@ are directly available.
 </p>
 <p>Here is some sample code demonstrating access to the position information in a
 rule reduction:</p>
-<pre><code>
-    adjectives:
+<pre><code>    adjectives:
         adjectives ADJECTIVE
         {
             // Append adjective to list of all adjectives
