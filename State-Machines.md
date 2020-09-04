@@ -22,8 +22,7 @@ terminate the processing of further input events.</p>
 grammar, except for the <code>grammar</code> rules section. Instead of a grammar 
 section, a section using the keyword <code>fsm</code> or <code>statemachine</code> 
 is used:</p>
-<pre><code>
-events
+<pre><code>events
 {
     TICK,
     TOCK,
