@@ -49,24 +49,24 @@ argument to the <code>fsm</code> keyword in parentheses where the argument is th
 the starting state in the FSM in which the machine will begin to execute. All four sections have bodies enclosed in 
 curly braces.</p>
 <h2>Example</h2>
-<div class="divSrcCodeBlock"><pre><code>
+<pre><code>
 options
 {
     ... options go here ...
 }
-
+&nbsp;
 events
 {
     ... events or tokens go here ...
 }
-
+&nbsp;
 guards
 {
     ... guard condition function names here ...
 }
-
+&nbsp;
 fsm(startingStateName)
 {
     ... grammar description goes here ...
 }
-</code></pre></div>
+</code></pre>
