@@ -3,7 +3,8 @@
 <h2>Introduction</h2>
 <p>
 The GLRParser toolkit is a parser 
-generator and framework for use with the C# language on the .NET platform. It is 
+generator and framework for use with the C# language on the .NET Core platform 
+(just called the .NET Framework from version 5.0 onwards). It is 
 designed to create <a href="http://en.wikipedia.org/wiki/Canonical_LR_parser">
 LR(1)</a> parsers, <a href="http://en.wikipedia.org/wiki/GLR_parser">GLR</a> 
 parsers, or directly implemented finite state machine (<a href="http://en.wikipedia.org/wiki/Finite-state_machine">FSM</a>) 
