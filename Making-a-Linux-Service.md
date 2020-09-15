@@ -20,7 +20,7 @@
     Description=(ProjectName) service running on Ubuntu
 
     [Service]
-    WorkingDirectory=/var/www/(ProjectName)
+    WorkingDirectory=(PublishPath)/(ProjectName)
     ExecStart=(PublishPath)/(ProjectName)
     Restart=always
     # Restart service after 10 seconds if the dotnet service crashes:
