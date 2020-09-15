@@ -36,7 +36,9 @@
     described here.
 
     Edit your application's `Startup.Configure` method to
-    include the following at the top of the function:
+    include the following at the top of the function
+    (Note the comment telling you to add a `using` directive
+    at the top of the source file.):
 
 ```     
     // using Microsoft.AspNetCore.HttpOverrides;
@@ -48,9 +50,6 @@
     // app.UseAuthentication(); // If authenticating
 ```
     
-    Note the comment telling you to add a `using` directive
-    at the top of the source file.
-
 15. If you are running NGINX on the same machine as the
     blazor applications, skip this step. If however
     your NGINX proxy server is on a different machine
