@@ -47,6 +47,7 @@
     });
     // app.UseAuthentication(); // If authenticating
 ```
+    
     Note the comment telling you to add a `using` directive
     at the top of the source file.
 
@@ -65,6 +66,7 @@
         options.KnownProxies.Add(IPAddress.Parse("10.0.0.2"));
     });
 ```
+    
     Obviously replace the `10.0.0.2` with the IP address of
     the actual proxy server. Also note the need for a using
     directive at the top of the source file.
@@ -106,6 +108,7 @@
         ''      close;
     }
 ```
+    
     Save the file using `^O` and `^X`.
 
 19. Replace the contents of file `/etc/nginx/sites-available/default` 
@@ -126,6 +129,7 @@
         }
     }
 ```
+    
     where `whatever.com` should be replaced with the URL
     at which users have been told the application is hosted.
     DNS services should route these requests from the client
