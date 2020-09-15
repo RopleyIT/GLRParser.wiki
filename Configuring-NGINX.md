@@ -165,4 +165,4 @@
 If you are putting your application into production, you probably
 want to arrange that Linux starts up your hosted application automatically
 rather than you navigating to its `publish` folder and typing its name.
-instructions on how to do this come next.
+instructions on how to do this come [next](Making-a-Linux-service).
