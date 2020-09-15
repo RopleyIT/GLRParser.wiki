@@ -47,4 +47,4 @@
 The next thing you may wish to do is to install and run NGINX as a
 reverse proxy web server, so that your .NET Core application can
 be seen from other machines on the network. Instructions on how
-to do this come next.
+to do this come [next](Configuring-NGINX).
