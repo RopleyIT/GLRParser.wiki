@@ -40,7 +40,6 @@
 
 ```     
     // using Microsoft.AspNetCore.HttpOverrides;
-
     app.UseForwardedHeaders(new ForwardedHeadersOptions
     {
         ForwardedHeaders = ForwardedHeaders.XForwardedFor 
@@ -59,9 +58,8 @@
     proxy server machine. Add to you `Startup.Configure`
     method the following extra lines of code:
 
-```   /
+```   
     // using System.Net;
-
     services.Configure<ForwardedHeadersOptions>(options =>
     {
         options.KnownProxies.Add(IPAddress.Parse("10.0.0.2"));
