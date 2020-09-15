@@ -25,7 +25,7 @@ constructed automatically by the parser generator.</p>
 installations of the .NET Core framework. The examples also work in both
 environments, though on Linux you will need to configure and NGINX
 reverse proxy server to be able to access the examples across the net.
-Instructions on how to do this are given <a href="">here</a>.</p>
+Instructions on how to do this are given <a href="Parser-examples-on-Ubuntu">here</a>.</p>
 <p>Applications for this toolkit are broad, and include: language compilers; 
 structured document scanners and interpreters; syntax highlighting and 
 verification; <a href="http://en.wikipedia.org/wiki/Workflow_engine">workflow 
