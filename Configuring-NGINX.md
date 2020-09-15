@@ -38,7 +38,8 @@
     Edit your application's `Startup.Configure` method to
     include the following at the top of the function:
 
-```     // using Microsoft.AspNetCore.HttpOverrides;`
+```     
+    // using Microsoft.AspNetCore.HttpOverrides;
 
     app.UseForwardedHeaders(new ForwardedHeadersOptions
     {
@@ -58,7 +59,8 @@
     proxy server machine. Add to you `Startup.Configure`
     method the following extra lines of code:
 
-```    // using System.Net;
+```   /
+    // using System.Net;
 
     services.Configure<ForwardedHeadersOptions>(options =>
     {
@@ -100,10 +102,11 @@
     from the `sites-enabled` folders. Above these two lines
     add the following two lines that enable SignalR tunnelling:
 
-```        map $http_upgrade $connection_upgrade {
-            default Upgrade;
-            ''      close;
-        }
+```        
+    map $http_upgrade $connection_upgrade {
+        default Upgrade;
+        ''      close;
+    }
 ```
     Save the file using `^O` and `^X`.
 
