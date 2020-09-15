@@ -21,6 +21,11 @@ state machine construction. By using guard conditions in an LR(1) or GLR
 parser, it is possible to describe conceptually complicated finite state 
 machines in a succinct readable grammar, and have the state machine be 
 constructed automatically by the parser generator.</p>
+<p>The parser generator and libraries run equally well on Windows and Linux
+installations of the .NET Core framework. The examples also work in both
+environments, though on Linux you will need to configure and NGINX
+reverse proxy server to be able to access the examples across the net.
+Instructions on how to do this are given <a href="">here</a>.</p>
 <p>Applications for this toolkit are broad, and include: language compilers; 
 structured document scanners and interpreters; syntax highlighting and 
 verification; <a href="http://en.wikipedia.org/wiki/Workflow_engine">workflow 
